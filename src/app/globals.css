@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --devup-navy: #06143b;
+  --devup-blue: #087cff;
+  --devup-cyan: #00d9e8;
+  --devup-white: #ffffff;
+  --devup-surface: #f4f7fb;
+  --devup-ink: #07151d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--devup-white);
+    color: var(--devup-ink);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #087cff;
+    outline-offset: 2px;
+  }
+}
+
+.devup-gradient-text {
+  background: linear-gradient(135deg, #087cff 0%, #00d9e8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.devup-gradient-bg {
+  background: linear-gradient(135deg, #06143b 0%, #0a2463 50%, #07151d 100%);
+}
+
+.devup-cta-gradient {
+  background: linear-gradient(135deg, #087cff 0%, #00c4d6 100%);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
