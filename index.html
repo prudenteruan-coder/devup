@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Up — Páginas que impulsionam seus planos</title>
+  <meta
+    name="description"
+    content="Crie sua landing page profissional de forma simples, guiada e sem programar. Ideal para pequenos negócios, MEIs e prestadores de serviços."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/renderer.css" />
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="index.html" aria-label="Dev Up — Página inicial" data-logo data-size="md"></a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#modelos">Modelos</a>
+        <a href="#sobre-nos">Sobre nós</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div id="header-auth-actions" class="header-actions"></div>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="mobile-menu-btn"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      ></button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-drawer" class="mobile-drawer hidden">
+      <nav aria-label="Navegação mobile">
+        <a href="#inicio">Início</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#modelos">Modelos</a>
+        <a href="#sobre-nos">Sobre nós</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div id="mobile-auth-actions" class="mobile-drawer-actions"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero-section">
+      <div class="hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span>✦</span>
+            <span>Páginas que impulsionam seus planos</span>
+          </div>
+
+          <h1 class="hero-title">
+            Crie sua landing page de forma
+            <span class="hero-title-accent">simples e profissional.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Ideal para pequenos negócios, prestadores de serviços e quem está começando.
+            Transforme suas ideias em uma presença digital profissional, sem complicações.
+          </p>
+
+          <div class="hero-actions">
+            <a id="hero-primary-cta" href="cadastro.html" class="btn btn-cta-hero btn-lg">
+              Criar minha página →
+            </a>
+            <a href="#como-funciona" class="btn btn-ghost-light btn-lg">
+              Conhecer a plataforma
+            </a>
+          </div>
+
+          <div class="hero-checks">
+            <span class="hero-check-item">✓ Zero código necessário</span>
+            <span class="hero-check-item">✓ Link compartilhável e download HTML</span>
+            <span class="hero-check-item">✓ WhatsApp e captação de clientes</span>
+          </div>
+        </div>
+
+        <!-- Demonstração visual interativa da plataforma -->
+        <div class="hero-mockup" aria-label="Demonstração interativa do editor Dev Up">
+          <div class="mockup-topbar">
+            <div class="mockup-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div id="demo-url" class="mockup-url">devup/p/barbearia-corte-fino</div>
+            <span class="mockup-status">Publicada</span>
+          </div>
+
+          <div id="hero-demo-presets" class="mockup-presets"></div>
+
+          <div class="mockup-split">
+            <div class="mockup-editor">
+              <div class="mockup-editor-kicker">Editor Dev Up</div>
+              <div class="mockup-field">
+                <span>Nome do negócio</span>
+                <div id="demo-input-name" class="mockup-field-box">Barbearia Corte Fino</div>
+              </div>
+              <div class="mockup-field">
+                <span>Botão principal</span>
+                <div id="demo-input-cta" class="mockup-field-box">Agendar pelo WhatsApp</div>
+              </div>
+              <div class="mockup-field">
+                <span>Cores da marca</span>
+                <div class="mockup-swatches">
+                  <span id="demo-swatch-1" class="mockup-swatch"></span>
+                  <span id="demo-swatch-2" class="mockup-swatch"></span>
+                  <span style="font-size: 0.68rem; color: #cbd5e1">Atualizado ao vivo</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mockup-preview">
+              <div class="mockup-preview-head">
+                <span id="demo-preview-brand" class="mockup-preview-brand">Barbearia Corte Fino</span>
+                <span id="demo-preview-chip" class="mockup-preview-chip">WhatsApp</span>
+              </div>
+              <span id="demo-preview-tag" class="mockup-preview-tag">Barbearia</span>
+              <h3 id="demo-preview-headline" class="mockup-preview-title">
+                Seu visual no mais alto nível, sem espera.
+              </h3>
+              <p class="mockup-preview-desc">
+                Página responsiva com apresentação dos serviços, formulário de contato e botão
+                direto para atendimento.
+              </p>
+              <span id="demo-preview-cta" class="mockup-preview-cta">Agendar pelo WhatsApp</span>
+              <div class="mockup-skeletons" aria-hidden="true">
+                <div class="mockup-skel-card">
+                  <div class="mockup-skel-line"></div>
+                  <div class="mockup-skel-line mockup-skel-line--sub"></div>
+                </div>
+                <div class="mockup-skel-card">
+                  <div class="mockup-skel-line"></div>
+                  <div class="mockup-skel-line mockup-skel-line--sub"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Benefícios -->
+    <section id="recursos" class="section section--surface">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Recursos da plataforma</span>
+          <h2 class="section-title">Tudo o que seu negócio precisa para entrar no digital hoje</h2>
+          <p class="section-desc">
+            Desenvolvida para MEIs, prestadores de serviços e empreendedores que precisam de
+            resultado rápido sem depender de código.
+          </p>
+        </div>
+
+        <div id="benefits-grid" class="benefits-grid"></div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section id="como-funciona" class="section section--white">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Passo a passo simples</span>
+          <h2 class="section-title">Como funciona a Dev Up</h2>
+          <p class="section-desc">
+            Do zero à página publicada em quatro etapas claras e guiadas.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Conte sobre seu negócio</h3>
+            <p>
+              Informe o nome, segmento, descrição, serviços oferecidos e canais de contato do seu
+              empreendimento.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Escolha um modelo</h3>
+            <p>
+              Selecione entre modelos prontos e profissionais desenhados especialmente para o seu
+              segmento.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Personalize sua página</h3>
+            <p>
+              Ajuste textos com sugestões automáticas, adicione imagens, escolha cores e revise no
+              celular e desktop.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">04</span>
+            <h3>Publique e compartilhe</h3>
+            <p>
+              Com um clique você gera seu link público ou baixa o HTML pronto para divulgar no
+              Instagram, WhatsApp e cartões.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modelos / Demonstração -->
+    <section id="modelos" class="section section--surface">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div style="max-width: 640px">
+            <span class="section-kicker">Modelos prontos para personalizar</span>
+            <h2 class="section-title">Exemplos criados para diferentes segmentos</h2>
+            <p class="section-desc">
+              Clique em qualquer modelo para visualizar uma demonstração completa antes mesmo de
+              criar sua conta.
+            </p>
+          </div>
+          <a id="templates-top-cta" href="cadastro.html" class="btn btn-navy">
+            Usar um modelo agora →
+          </a>
+        </div>
+
+        <div id="templates-grid" class="templates-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sobre nós -->
+    <section id="sobre-nos" class="section section--white">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="section-kicker">Sobre a Dev Up</span>
+          <h2 class="section-title">
+            Democratizando a presença digital de quem faz a economia acontecer
+          </h2>
+          <p>
+            A <strong>Dev Up</strong> nasceu com uma missão clara: permitir que microempreendedores
+            individuais, pequenos negócios e profissionais autônomos tenham uma página profissional
+            de divulgação sem precisar aprender programação ou arcar com processos complexos.
+          </p>
+          <p>
+            Reunimos criação guiada, sugestões automáticas de textos, modelos prontos e recursos
+            reais de captação de clientes — como botão de WhatsApp e formulário de contato — em uma
+            única plataforma leve, intuitiva e 100% em HTML, CSS e JavaScript.
+          </p>
+        </div>
+
+        <div class="about-dark-card">
+          <div class="about-dark-head">
+            <div class="about-dark-icon" aria-hidden="true">✓</div>
+            <div>
+              <h3>Compromisso com simplicidade e segurança</h3>
+              <p>Construído para ser útil desde o primeiro dia</p>
+            </div>
+          </div>
+          <ul class="about-list">
+            <li>
+              <span>✓</span>
+              <span>Interface 100% em português brasileiro, sem termos técnicos desnecessários.</span>
+            </li>
+            <li>
+              <span>✓</span>
+              <span>Suas páginas ficam salvas na sua conta para editar, duplicar ou exportar quando quiser.</span>
+            </li>
+            <li>
+              <span>✓</span>
+              <span>Contatos recebidos organizados na sua caixa de entrada e acesso imediato ao WhatsApp.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato institucional -->
+    <section id="contato" class="section section--surface">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-kicker">Contato</span>
+          <h2 class="section-title">Tem dúvidas ou quer falar com a equipe?</h2>
+          <p class="section-desc">
+            Envie sua mensagem pelo formulário ao lado. Responderemos com orientação clara para
+            ajudar você a colocar sua página no ar.
+          </p>
+          <div class="contact-info-box">
+            <strong style="color: var(--devup-navy); display: block; margin-bottom: 0.35rem">
+              Atendimento via plataforma
+            </strong>
+            Canais diretos de contato podem ser personalizados conforme a identidade do seu projeto.
+            Nenhuma informação empresarial fictícia é exibida nesta demonstração.
+          </div>
+        </div>
+
+        <form id="institutional-contact-form" class="contact-form-card form-stack">
+          <div class="hidden" aria-hidden="true">
+            <label for="inst-hp">Não preencha</label>
+            <input id="inst-hp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label class="field-label" for="contact-name">Seu nome *</label>
+              <input id="contact-name" name="name" type="text" class="input" required placeholder="Nome completo" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="contact-email">Seu e-mail *</label>
+              <input id="contact-email" name="email" type="email" class="input" required placeholder="voce@exemplo.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="contact-subject">Assunto *</label>
+            <input id="contact-subject" name="subject" type="text" class="input" required placeholder="Como podemos ajudar?" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="contact-message">Mensagem *</label>
+            <textarea id="contact-message" name="message" rows="4" class="textarea" required placeholder="Escreva sua dúvida ou sugestão..."></textarea>
+          </div>
+          <div id="institutional-contact-status" role="status"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-full">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div data-logo data-variant="light" data-size="md" data-slogan="true"></div>
+          <p class="footer-about">
+            Plataforma pensada para democratizar a presença digital de pequenos negócios, MEIs e
+            profissionais autônomos em todo o Brasil.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#como-funciona">Como funciona</a></li>
+            <li><a href="#modelos">Modelos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Institucional & Legal</h3>
+          <ul>
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
+            <li><a href="termos.html">Termos de Uso</a></li>
+            <li><a href="entrar.html">Entrar na plataforma</a></li>
+            <li><a href="cadastro.html">Criar conta gratuita</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="footer-year"></span> Dev Up. Páginas que impulsionam seus planos.</p>
+        <p>HTML5 • CSS3 • JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de pré-visualização real de um modelo -->
+  <div
+    id="template-preview-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-tpl-title"
+  >
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <strong id="modal-tpl-title" style="color: var(--devup-navy); font-size: 0.96rem"></strong>
+          <p id="modal-tpl-segment" style="font-size: 0.78rem; color: var(--devup-muted)"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.55rem">
+          <a id="modal-tpl-use" href="cadastro.html" class="btn btn-blue btn-sm">
+            Personalizar este modelo ↗
+          </a>
+          <button
+            id="modal-tpl-close"
+            type="button"
+            class="btn btn-outline btn-sm"
+            aria-label="Fechar pré-visualização"
+          >
+            ✕ Fechar
+          </button>
+        </div>
+      </div>
+      <div id="modal-tpl-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/home.js"></script>
+</body>
+</html>

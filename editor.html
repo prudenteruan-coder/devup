@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor Visual | Dev Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/renderer.css" />
+</head>
+<body class="editor-shell">
+  <!-- Barra Superior do Editor -->
+  <header class="editor-topbar">
+    <div class="editor-topbar-left">
+      <button id="ed-back-btn" type="button" class="btn btn-ghost-light btn-sm">← Painel</button>
+      <span id="ed-page-title" class="editor-page-name">Carregando...</span>
+      <span id="ed-status-badge" class="badge badge-draft">Rascunho</span>
+      <span id="ed-dirty-pill" class="editor-saved-pill">Tudo salvo</span>
+    </div>
+
+    <div class="editor-topbar-actions">
+      <button id="ed-export-top-btn" type="button" class="btn btn-ghost-light btn-sm">Baixar HTML</button>
+      <a id="ed-view-link" href="#" target="_blank" class="btn btn-ghost-light btn-sm">Visualizar ↗</a>
+      <button id="ed-save-btn" type="button" class="btn btn-outline btn-sm">Salvar</button>
+      <button id="ed-publish-btn" type="button" class="btn btn-primary btn-sm">Publicar página</button>
+    </div>
+  </header>
+
+  <!-- Área Dividida: Painel Esquerdo + Pré-visualização Direita -->
+  <div class="editor-workspace">
+    <aside class="editor-left" aria-label="Controles de personalização">
+      <div id="ed-tabs" class="editor-tabs" role="tablist"></div>
+      <div id="ed-panel" class="editor-panel-scroll"></div>
+    </aside>
+
+    <section class="editor-right" aria-label="Pré-visualização em tempo real">
+      <div class="device-toolbar">
+        <span id="ed-preview-url" style="font-size: 0.78rem; font-weight: 600; color: var(--devup-muted)"></span>
+        <div class="device-switcher">
+          <button type="button" class="device-btn is-active" data-ed-device="desktop">Desktop</button>
+          <button type="button" class="device-btn" data-ed-device="tablet">Tablet</button>
+          <button type="button" class="device-btn" data-ed-device="mobile">Celular</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div id="ed-preview-frame" class="preview-frame preview-frame--desktop"></div>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/suggestions.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/editor.js"></script>
+</body>
+</html>

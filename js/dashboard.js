@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Dev Up — Dashboard do Usuário (Minhas Páginas, Contatos e Conta)
+   ========================================================================== */
+
+(function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    const { Icons, renderLogo, Store, Utils, Renderer, getTemplateById } = window.DevUp;
+    let user = Store.requireAuth();
+    if (!user) return;
+
+    let activeView = Utils.getQueryParam("aba") || "pages";
+    let searchQuery = "";
+    let statusFilter = "ALL";
+    let leadPageFilter = "ALL";
+
+    // Renderizar logotipos
+    document.querySelectorAll("[data-logo]").forEach(function (el) {
+      el.innerHTML = renderLogo({ variant: "light", size: "sm" });
+    });
+
+    function syncUserInfo() {
+      document.getElementById("sidebar-user-name").textContent = user.name;
+      document.getElementById("sidebar-user-email").textContent = user.email;
+      const welcome = document.getElementById("welcome-heading");
+      if (welcome) welcome.textContent = "Olá, " + user.name.split(" ")[0] + "!";
+    }
+
+    function updateUnreadBadges() {
+      const leads = Store.getUserLeads();
+      const unread = leads.filter(function (l) {
+        return !l.isRead;
+      }).length;
+      document.querySelectorAll("[data-unread-badge]").forEach(function (el) {
+        el.textContent = String(unread);
+        el.classList.toggle("hidden", unread === 0);
+      });
+    }
+
+    function setActiveNav() {
+      document.querySelectorAll("[data-nav-view]").forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.getAttribute("data-nav-view") === activeView);
+      });
+    }
+
+    function renderPagesView(mainEl) {
+      const allPages = Store.getUserPages();
+      const leads = Store.getUserLeads();
+      const publishedCount = allPages.filter(function (p) {
+        return p.status === "PUBLISHED";
+      }).length;
+      const totalViews = allPages.reduce(function (sum, p) {
+        return sum + (p.viewsCount || 0);
+      }, 0);
+
+      const filtered = allPages.filter(function (p) {
+        const matchStatus = statusFilter === "ALL" || p.status === statusFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.slug.toLowerCase().includes(q) ||
+          ((p.businessInfo && p.businessInfo.segment) || "").toLowerCase().includes(q);
+        return matchStatus && matchSearch;
+      });
+
+      let contentHtml = "";
+      if (allPages.length === 0) {
+        contentHtml =
+          '<div class="empty-state">' +
+          '<div class="empty-state-icon">' +
+          Icons.sparkles("icon-lg") +
+          "</div>" +
+          "<h2>Crie sua primeira landing page profissional</h2>" +
+          "<p>Responda algumas perguntas rápidas sobre o seu negócio, escolha um modelo pronto e publique sua página em poucos minutos — sem precisar programar.</p>" +
+          '<a href="criar.html" class="btn btn-primary btn-lg">' +
+          Icons.plus("icon-sm") +
+          " Criar minha primeira página</a>" +
+          "</div>";
+      } else {
+        contentHtml =
+          '<div class="pages-toolbar">' +
+          '<input id="pages-search" type="search" class="input pages-toolbar-search" placeholder="Buscar por nome, endereço ou segmento..." value="' +
+          Utils.escapeHtml(searchQuery) +
+          '" />' +
+          '<div class="filter-pills">' +
+          '<button type="button" class="filter-pill ' +
+          (statusFilter === "ALL" ? "is-active" : "") +
+          '" data-status-filter="ALL">Todas (' +
+          allPages.length +
+          ")</button>" +
+          '<button type="button" class="filter-pill ' +
+          (statusFilter === "PUBLISHED" ? "is-active" : "") +
+          '" data-status-filter="PUBLISHED">Publicadas (' +
+          publishedCount +
+          ")</button>" +
+          '<button type="button" class="filter-pill ' +
+          (statusFilter === "DRAFT" ? "is-active" : "") +
+          '" data-status-filter="DRAFT">Rascunhos (' +
+          (allPages.length - publishedCount) +
+          ")</button>" +
+          "</div></div>" +
+          (filtered.length === 0
+            ? '<div class="alert alert-info">Nenhuma página encontrada com os filtros atuais.</div>'
+            : '<div class="pages-grid">' +
+              filtered
+                .map(function (page) {
+                  const tpl = getTemplateById(page.templateId);
+                  const isPub = page.status === "PUBLISHED";
+                  const publicHref = isPub
+                    ? "pagina.html?slug=" + encodeURIComponent(page.slug)
+                    : "pagina.html?preview=" + encodeURIComponent(page.id);
+                  return (
+                    '<article class="page-card">' +
+                    '<div class="page-card-banner" style="background:linear-gradient(90deg,' +
+                    Utils.escapeHtml(page.theme.primaryColor) +
+                    "," +
+                    Utils.escapeHtml(page.theme.secondaryColor) +
+                    ')"></div>' +
+                    '<div class="page-card-body">' +
+                    '<div class="page-card-top">' +
+                    "<div>" +
+                    '<h3 class="page-card-title">' +
+                    Utils.escapeHtml(page.name) +
+                    "</h3>" +
+                    '<p class="page-card-slug">/p/' +
+                    Utils.escapeHtml(page.slug) +
+                    "</p>" +
+                    "</div>" +
+                    '<span class="badge ' +
+                    (isPub ? "badge-published" : "badge-draft") +
+                    '">' +
+                    (isPub ? "Publicada" : "Rascunho") +
+                    "</span>" +
+                    "</div>" +
+                    '<div class="page-card-meta">' +
+                    "<span>Modelo: <strong>" +
+                    Utils.escapeHtml(tpl.name) +
+                    "</strong></span>" +
+                    "<span>" +
+                    (page.viewsCount || 0) +
+                    " visitas</span>" +
+                    "<span>" +
+                    (page.leadsCount || 0) +
+                    " contatos</span>" +
+                    "</div>" +
+                    '<div class="page-card-actions">' +
+                    '<a href="editor.html?id=' +
+                    encodeURIComponent(page.id) +
+                    '" class="btn btn-blue btn-sm">' +
+                    Icons.edit("icon-sm") +
+                    " Editar</a>" +
+                    '<a href="' +
+                    publicHref +
+                    '" target="_blank" class="btn btn-outline btn-sm">' +
+                    Icons.eye("icon-sm") +
+                    " Visualizar</a>" +
+                    '<button type="button" class="btn btn-outline btn-sm" data-action="toggle" data-id="' +
+                    page.id +
+                    '">' +
+                    (isPub ? "Retirar do ar" : "Publicar") +
+                    "</button>" +
+                    (isPub
+                      ? '<button type="button" class="btn btn-outline btn-sm" data-action="share" data-id="' +
+                        page.id +
+                        '" title="Copiar link compartilhável">' +
+                        Icons.share("icon-sm") +
+                        " Link</button>"
+                      : "") +
+                    '<button type="button" class="btn btn-outline btn-sm" data-action="export" data-id="' +
+                    page.id +
+                    '" title="Baixar página pronta em HTML">' +
+                    Icons.download("icon-sm") +
+                    " HTML</button>" +
+                    '<button type="button" class="btn btn-outline btn-sm" data-action="duplicate" data-id="' +
+                    page.id +
+                    '" title="Duplicar página">' +
+                    Icons.copy("icon-sm") +
+                    "</button>" +
+                    '<button type="button" class="btn btn-danger-soft btn-sm" data-action="delete" data-id="' +
+                    page.id +
+                    '" title="Excluir página">' +
+                    Icons.trash("icon-sm") +
+                    "</button>" +
+                    "</div></div></article>"
+                  );
+                })
+                .join("") +
+              "</div>");
+      }
+
+      mainEl.innerHTML =
+        '<div class="page-header">' +
+        "<div>" +
+        '<h1 id="welcome-heading">Olá, ' +
+        Utils.escapeHtml(user.name.split(" ")[0]) +
+        "!</h1>" +
+        "<p>Gerencie suas landing pages, acompanhe visitas e organize seus contatos recebidos.</p>" +
+        "</div>" +
+        '<a href="criar.html" class="btn btn-primary">' +
+        Icons.plus("icon-sm") +
+        " Criar nova página</a>" +
+        "</div>" +
+        '<div class="stats-grid">' +
+        '<div class="stat-card"><div class="stat-label">Total de páginas</div><div class="stat-value">' +
+        allPages.length +
+        "</div></div>" +
+        '<div class="stat-card"><div class="stat-label">Páginas publicadas</div><div class="stat-value">' +
+        publishedCount +
+        "</div></div>" +
+        '<div class="stat-card"><div class="stat-label">Visualizações</div><div class="stat-value">' +
+        totalViews +
+        "</div></div>" +
+        '<div class="stat-card"><div class="stat-label">Contatos recebidos</div><div class="stat-value">' +
+        leads.length +
+        "</div></div>" +
+        "</div>" +
+        contentHtml;
+
+      const searchInput = document.getElementById("pages-search");
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          searchQuery = searchInput.value;
+          renderView();
+          const next = document.getElementById("pages-search");
+          if (next) {
+            next.focus();
+            next.setSelectionRange(next.value.length, next.value.length);
+          }
+        });
+      }
+
+      mainEl.querySelectorAll("[data-status-filter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          statusFilter = btn.getAttribute("data-status-filter");
+          renderView();
+        });
+      });
+
+      mainEl.querySelectorAll("[data-action]").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          const action = btn.getAttribute("data-action");
+          const id = btn.getAttribute("data-id");
+          try {
+            if (action === "toggle") {
+              const updated = Store.togglePageStatus(id);
+              Utils.showToast(
+                updated.status === "PUBLISHED"
+                  ? "Página publicada com sucesso!"
+                  : "Página retirada do ar (agora está em rascunho).",
+                "success"
+              );
+              renderView();
+            } else if (action === "duplicate") {
+              Store.duplicatePage(id);
+              Utils.showToast("Cópia criada em rascunho!", "success");
+              renderView();
+            } else if (action === "delete") {
+              if (!window.confirm("Tem certeza que deseja excluir esta página e seus contatos?")) {
+                return;
+              }
+              Store.deletePage(id);
+              Utils.showToast("Página excluída.", "success");
+              renderView();
+            } else if (action === "export") {
+              const pg = Store.getPageById(id);
+              if (pg) {
+                Renderer.exportStandaloneHTML(pg);
+                Utils.showToast("Arquivo HTML baixado com sucesso!", "success");
+              }
+            } else if (action === "share") {
+              const pg = Store.getPageById(id);
+              if (pg) {
+                const payload = Utils.encodeSharePayload(pg);
+                const shareUrl = Utils.getBaseUrl() + "pagina.html?p=" + encodeURIComponent(payload);
+                const copied = await Utils.copyToClipboard(shareUrl);
+                Utils.showToast(
+                  copied
+                    ? "Link compartilhável copiado! Ele abre em qualquer celular ou computador."
+                    : "Link pronto: " + shareUrl,
+                  "success"
+                );
+              }
+            }
+          } catch (err) {
+            Utils.showToast(err.message || "Erro ao executar ação.", "error");
+          }
+        });
+      });
+    }
+
+    function renderLeadsView(mainEl) {
+      const pages = Store.getUserPages();
+      const allLeads = Store.getUserLeads();
+      const filtered = allLeads.filter(function (l) {
+        return leadPageFilter === "ALL" || l.landingPageId === leadPageFilter;
+      });
+
+      mainEl.innerHTML =
+        '<div class="page-header">' +
+        "<div><h1>Contatos recebidos</h1><p>Mensagens enviadas pelos visitantes através dos formulários das suas landing pages.</p></div>" +
+        '<select id="lead-page-filter" class="select" style="max-width:260px">' +
+        '<option value="ALL">Todas as páginas (' +
+        allLeads.length +
+        ")</option>" +
+        pages
+          .map(function (p) {
+            return (
+              '<option value="' +
+              p.id +
+              '" ' +
+              (leadPageFilter === p.id ? "selected" : "") +
+              ">" +
+              Utils.escapeHtml(p.name) +
+              "</option>"
+            );
+          })
+          .join("") +
+        "</select></div>" +
+        (filtered.length === 0
+          ? '<div class="empty-state"><div class="empty-state-icon">' +
+            Icons.inbox("icon-lg") +
+            "</div><h2>Nenhum contato recebido ainda</h2><p>Assim que visitantes preencherem o formulário da sua página publicada, as mensagens aparecerão organizadas aqui.</p></div>"
+          : '<div class="leads-list">' +
+            filtered
+              .map(function (lead) {
+                const waUrl = Utils.buildWhatsAppLink(
+                  lead.phone,
+                  "Olá " + lead.name + "! Recebi seu contato pela página " + lead.pageName + "."
+                );
+                return (
+                  '<article class="lead-card ' +
+                  (lead.isRead ? "" : "is-unread") +
+                  '">' +
+                  '<div class="lead-card-head">' +
+                  "<div>" +
+                  '<strong style="color:var(--devup-navy);font-size:0.98rem">' +
+                  Utils.escapeHtml(lead.name) +
+                  "</strong> " +
+                  (!lead.isRead ? '<span class="badge badge-info">Novo</span>' : "") +
+                  '<p style="font-size:0.78rem;color:var(--devup-muted);margin-top:2px">' +
+                  Utils.escapeHtml(lead.email) +
+                  (lead.phone ? " • " + Utils.escapeHtml(lead.phone) : "") +
+                  " • Página: <strong>" +
+                  Utils.escapeHtml(lead.pageName || lead.pageSlug) +
+                  "</strong></p>" +
+                  "</div>" +
+                  '<span style="font-size:0.74rem;color:var(--devup-muted)">' +
+                  Utils.escapeHtml(Utils.formatDate(lead.createdAt)) +
+                  "</span>" +
+                  "</div>" +
+                  '<div class="lead-message">' +
+                  Utils.escapeHtml(lead.message) +
+                  "</div>" +
+                  '<div class="page-card-actions" style="border-top:none;padding-top:0.75rem">' +
+                  (waUrl
+                    ? '<a href="' +
+                      Utils.escapeHtml(waUrl) +
+                      '" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm">' +
+                      Icons.whatsapp("icon-sm") +
+                      " Responder no WhatsApp</a>"
+                    : "") +
+                  '<a href="mailto:' +
+                  Utils.escapeHtml(lead.email) +
+                  '" class="btn btn-outline btn-sm">' +
+                  Icons.mail("icon-sm") +
+                  " Responder por e-mail</a>" +
+                  '<button type="button" class="btn btn-outline btn-sm" data-lead-toggle="' +
+                  lead.id +
+                  '" data-read="' +
+                  String(!lead.isRead) +
+                  '">' +
+                  (lead.isRead ? "Marcar como não lido" : "Marcar como lido") +
+                  "</button>" +
+                  '<button type="button" class="btn btn-danger-soft btn-sm" data-lead-delete="' +
+                  lead.id +
+                  '">' +
+                  Icons.trash("icon-sm") +
+                  " Excluir</button>" +
+                  "</div></article>"
+                );
+              })
+              .join("") +
+            "</div>");
+
+      document.getElementById("lead-page-filter").addEventListener("change", function (e) {
+        leadPageFilter = e.target.value;
+        renderView();
+      });
+
+      mainEl.querySelectorAll("[data-lead-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          Store.markLeadRead(
+            btn.getAttribute("data-lead-toggle"),
+            btn.getAttribute("data-read") === "true"
+          );
+          renderView();
+        });
+      });
+
+      mainEl.querySelectorAll("[data-lead-delete]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!window.confirm("Deseja excluir esta mensagem?")) return;
+          Store.deleteLead(btn.getAttribute("data-lead-delete"));
+          Utils.showToast("Contato excluído.", "success");
+          renderView();
+        });
+      });
+    }
+
+    function renderAccountView(mainEl) {
+      mainEl.innerHTML =
+        '<div class="page-header">' +
+        "<div><h1>Configurações da conta</h1><p>Atualize seus dados pessoais, nome do negócio ou altere sua senha de acesso.</p></div>" +
+        "</div>" +
+        '<form id="account-form" class="settings-card form-stack">' +
+        '<div class="form-grid-2">' +
+        '<div class="field"><label class="field-label" for="acc-name">Nome completo *</label><input id="acc-name" name="name" class="input" required value="' +
+        Utils.escapeHtml(user.name) +
+        '" /></div>' +
+        '<div class="field"><label class="field-label" for="acc-email">E-mail *</label><input id="acc-email" name="email" type="email" class="input" required value="' +
+        Utils.escapeHtml(user.email) +
+        '" /></div>' +
+        "</div>" +
+        '<div class="form-grid-2">' +
+        '<div class="field"><label class="field-label" for="acc-company">Nome do negócio</label><input id="acc-company" name="companyName" class="input" value="' +
+        Utils.escapeHtml(user.companyName || "") +
+        '" placeholder="Opcional" /></div>' +
+        '<div class="field"><label class="field-label" for="acc-phone">Telefone / WhatsApp</label><input id="acc-phone" name="phone" class="input" value="' +
+        Utils.escapeHtml(user.phone || "") +
+        '" placeholder="(00) 90000-0000" /></div>' +
+        "</div>" +
+        '<hr style="border:none;border-top:1px solid var(--devup-border);margin:0.5rem 0" />' +
+        '<p style="font-size:0.84rem;font-weight:700;color:var(--devup-navy)">Alterar senha (opcional)</p>' +
+        '<div class="form-grid-2">' +
+        '<div class="field"><label class="field-label" for="acc-cur-pass">Senha atual</label><input id="acc-cur-pass" name="currentPassword" type="password" class="input" placeholder="Preencha apenas se for alterar" /></div>' +
+        '<div class="field"><label class="field-label" for="acc-new-pass">Nova senha</label><input id="acc-new-pass" name="newPassword" type="password" class="input" placeholder="Mínimo 8 caracteres" /></div>' +
+        "</div>" +
+        '<div id="account-feedback"></div>' +
+        '<div><button type="submit" class="btn btn-primary">' +
+        Icons.save("icon-sm") +
+        " Salvar alterações</button></div>" +
+        "</form>";
+
+      document.getElementById("account-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const fb = document.getElementById("account-feedback");
+        fb.innerHTML = "";
+        const fd = new FormData(e.target);
+        try {
+          user = await Store.updateProfile({
+            name: fd.get("name"),
+            email: fd.get("email"),
+            companyName: fd.get("companyName"),
+            phone: fd.get("phone"),
+            currentPassword: fd.get("currentPassword"),
+            newPassword: fd.get("newPassword"),
+          });
+          syncUserInfo();
+          fb.innerHTML =
+            '<div class="alert alert-success">Dados da conta atualizados com sucesso!</div>';
+          e.target.querySelector('[name="currentPassword"]').value = "";
+          e.target.querySelector('[name="newPassword"]').value = "";
+        } catch (err) {
+          fb.innerHTML =
+            '<div class="alert alert-error">' + Utils.escapeHtml(err.message) + "</div>";
+        }
+      });
+    }
+
+    function renderView() {
+      syncUserInfo();
+      updateUnreadBadges();
+      setActiveNav();
+      const mainEl = document.getElementById("dashboard-main");
+      if (activeView === "leads") {
+        renderLeadsView(mainEl);
+      } else if (activeView === "account") {
+        renderAccountView(mainEl);
+      } else {
+        renderPagesView(mainEl);
+      }
+    }
+
+    document.querySelectorAll("[data-nav-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeView = btn.getAttribute("data-nav-view");
+        renderView();
+      });
+    });
+
+    document.querySelectorAll("[data-logout]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        Store.logoutUser();
+        window.location.href = "index.html";
+      });
+    });
+
+    renderView();
+  });
+})();

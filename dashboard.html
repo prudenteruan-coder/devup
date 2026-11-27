@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel | Dev Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="app-shell">
+  <!-- Barra Lateral -->
+  <aside class="sidebar">
+    <div>
+      <a href="index.html" aria-label="Dev Up — Página inicial" data-logo data-variant="light" data-size="sm"></a>
+
+      <nav class="sidebar-nav" aria-label="Menu do painel">
+        <button type="button" class="nav-item is-active" data-nav-view="pages">
+          <span class="nav-item-left">Minhas páginas</span>
+        </button>
+        <a href="criar.html" class="nav-item">
+          <span class="nav-item-left">+ Criar nova página</span>
+        </a>
+        <button type="button" class="nav-item" data-nav-view="leads">
+          <span class="nav-item-left">Contatos recebidos</span>
+          <span class="nav-pill-count hidden" data-unread-badge>0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav-view="account">
+          <span class="nav-item-left">Configurações da conta</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div id="sidebar-user-name" class="sidebar-user-name"></div>
+      <div id="sidebar-user-email" class="sidebar-user-email"></div>
+      <button type="button" data-logout class="btn btn-ghost-light btn-sm btn-full" style="margin-top: 0.85rem">
+        Sair da conta
+      </button>
+    </div>
+  </aside>
+
+  <!-- Navegação Mobile do Painel -->
+  <nav class="sidebar-mobile-bar" aria-label="Navegação mobile do painel">
+    <button type="button" class="btn btn-ghost-light btn-sm" data-nav-view="pages">Páginas</button>
+    <a href="criar.html" class="btn btn-primary btn-sm">+ Nova</a>
+    <button type="button" class="btn btn-ghost-light btn-sm" data-nav-view="leads">
+      Contatos <span class="nav-pill-count hidden" data-unread-badge>0</span>
+    </button>
+    <button type="button" class="btn btn-ghost-light btn-sm" data-nav-view="account">Conta</button>
+    <button type="button" class="btn btn-ghost-light btn-sm" data-logout>Sair</button>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main id="dashboard-main" class="app-main"></main>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</body>
+</html>

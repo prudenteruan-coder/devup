@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar Nova Página | Dev Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/renderer.css" />
+</head>
+<body style="background: var(--devup-surface); min-height: 100vh">
+  <header class="wizard-topbar">
+    <div class="container wizard-topbar-inner">
+      <a href="dashboard.html" data-logo data-variant="dark" data-size="sm"></a>
+      <a href="dashboard.html" class="btn btn-outline btn-sm">← Voltar ao painel</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 1.75rem 3.5rem">
+    <div id="wizard-stepper" class="stepper" role="navigation" aria-label="Etapas de criação"></div>
+    <div id="wizard-content"></div>
+  </main>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/templates.js"></script>
+  <script defer src="js/suggestions.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/wizard.js"></script>
+</body>
+</html>

@@ -1,34 +1,3 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# database
-/prisma/dev.db
-/prisma/dev.db-journal
-
-# uploads locais de testes
-/public/uploads/*
-!/public/uploads/.gitkeep
-
-# env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# misc
 .DS_Store
-*.pem
-npm-debug.log*
-.tsbuildinfo
-next-env.d.ts
-
+Thumbs.db
+*.log

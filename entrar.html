@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar | Dev Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="auth-page">
+  <a href="index.html" class="auth-top-brand" data-logo data-variant="light" data-size="lg" data-slogan="true"></a>
+
+  <main class="auth-card">
+    <h1>Entrar na sua conta</h1>
+    <p class="auth-subtitle">Acesse seu painel para editar e publicar suas landing pages.</p>
+
+    <form id="login-form" class="auth-form">
+      <div class="field">
+        <label class="field-label" for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" class="input" required autocomplete="email" placeholder="voce@exemplo.com" />
+      </div>
+
+      <div class="field">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <label class="field-label" for="login-password">Senha</label>
+          <a href="recuperar-senha.html" style="font-size: 0.76rem; color: var(--devup-blue); font-weight: 600">
+            Esqueci minha senha
+          </a>
+        </div>
+        <input id="login-password" name="password" type="password" class="input" required autocomplete="current-password" placeholder="Digite sua senha" />
+      </div>
+
+      <div id="auth-feedback" role="alert"></div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-full">Entrar no painel</button>
+    </form>
+
+    <p class="auth-footer">
+      Ainda não tem conta? <a href="cadastro.html">Criar conta grátis</a>
+    </p>
+  </main>
+
+  <a href="index.html" class="auth-back">← Voltar para a página inicial</a>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/auth.js"></script>
+</body>
+</html>
