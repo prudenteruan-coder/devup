@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dev Up — Camada de Persistência no Navegador (localStorage — Zero Banco)
+   UpDev — Camada de Persistência no Navegador (localStorage — Zero Banco)
    Gerencia contas, sessões, recuperação de senha, páginas, leads e contatos
    ========================================================================== */
 
@@ -642,7 +642,7 @@
       createdAt: new Date().toISOString(),
     });
     writeJson(KEYS.PLATFORM_CONTACTS, list);
-    return { message: "Mensagem registrada com sucesso! Obrigado por entrar em contato com a Dev Up." };
+    return { message: "Mensagem registrada com sucesso! Obrigado por entrar em contato com a UpDev." };
   }
 
   window.DevUp.Store = {
@@ -672,3 +672,4 @@
     submitPlatformContact,
   };
 })();
+

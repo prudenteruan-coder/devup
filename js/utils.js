@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dev Up — Utilitários, Validação, Segurança (XSS), Imagens e Links
+   UpDev — Utilitários, Validação, Segurança (XSS), Imagens e Links
    ========================================================================== */
 
 (function () {
@@ -284,7 +284,7 @@
       if (!d || !d.t || !d.b || !d.c || !d.th) return null;
       return {
         id: "shared",
-        name: d.n || d.b.businessName || "Página Dev Up",
+        name: d.n || d.b.businessName || "Página UpDev",
         slug: d.s || "pagina",
         templateId: d.t,
         status: "PUBLISHED",
@@ -366,3 +366,4 @@
     getQueryParam,
   };
 })();
+

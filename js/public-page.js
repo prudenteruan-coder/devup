@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dev Up — Visualizador Público de Landing Pages (pagina.html)
+   UpDev — Visualizador Público de Landing Pages (pagina.html)
    Suporta ?slug=..., ?preview=ID e link compartilhável ?p=PAYLOAD
    ========================================================================== */
 
@@ -28,7 +28,7 @@
     }
 
     if (!page) {
-      document.title = "Página não encontrada | Dev Up";
+      document.title = "Página não encontrada | UpDev";
       root.innerHTML =
         '<div class="public-not-found">' +
         '<div class="public-not-found-card">' +
@@ -38,14 +38,14 @@
         '<h1 style="font-size:1.5rem;color:var(--devup-navy)">Página não encontrada</h1>' +
         '<p style="margin-top:0.65rem;font-size:0.9rem;color:var(--devup-muted)">Esta landing page pode ter sido retirada do ar, alterada de endereço ou ainda estar em modo rascunho.</p>' +
         '<div style="margin-top:1.5rem;display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap">' +
-        '<a href="index.html" class="btn btn-primary">Ir para a Dev Up</a>' +
+        '<a href="index.html" class="btn btn-primary">Ir para a UpDev</a>' +
         '<a href="dashboard.html" class="btn btn-outline">Acessar meu painel</a>' +
         "</div></div></div>";
       return;
     }
 
     document.title =
-      ((page.businessInfo && page.businessInfo.businessName) || page.name) + " | Dev Up";
+      ((page.businessInfo && page.businessInfo.businessName) || page.name) + " | UpDev";
 
     const previewBar = isPreview
       ? '<div style="background:#06143B;color:#FFFFFF;padding:0.6rem 1rem;font-size:0.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">' +
@@ -62,3 +62,4 @@
     Renderer.bindLandingPageEvents(root, page, { isPreview });
   });
 })();
+

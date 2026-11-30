@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dev Up — Renderizador Real das Landing Pages + Exportador de HTML Autônomo
+   UpDev — Renderizador Real das Landing Pages + Exportador de HTML Autônomo
    ========================================================================== */
 
 (function () {
@@ -638,7 +638,7 @@
       ". " +
       U.escapeHtml(content.footerText || "Todos os direitos reservados.") +
       "</p>" +
-      '<p style="opacity:0.75">Criado com <strong>Dev Up</strong></p>' +
+      '<p style="opacity:0.75">Criado com <strong>UpDev</strong></p>' +
       "</div></footer>" +
       "</div>"
     );
@@ -654,7 +654,7 @@
       const statusBox = form.querySelector(".js-lp-form-status");
       if (isPreview) {
         statusBox.innerHTML =
-          '<div class="alert alert-info">Modo de pré-visualização: quando publicada, esta mensagem será salva automaticamente na aba <strong>Contatos</strong> do seu painel Dev Up.</div>';
+          '<div class="alert alert-info">Modo de pré-visualização: quando publicada, esta mensagem será salva automaticamente na aba <strong>Contatos</strong> do seu painel UpDev.</div>';
         return;
       }
 
@@ -756,3 +756,4 @@
     exportStandaloneHTML,
   };
 })();
+

@@ -108,15 +108,8 @@
       " " +
       size +
       '">' +
-      '<span class="devup-logo-mark" aria-hidden="true">' +
-      '<svg viewBox="0 0 40 40" width="100%" height="100%" fill="none">' +
-      '<path d="M7 10H15.5C20.2 10 23.5 13.4 23.5 18.5C23.5 23.6 20.2 27 15.5 27H7V10Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M22.5 15V22.5C22.5 25.6 24.8 27.8 27.8 27.8C30.8 27.8 33 25.6 33 22.5V12" stroke="#00D9E8" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M29.2 14.5L33 10.5L36.8 14.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
-      "</svg>" +
-      "</span>" +
       '<span class="devup-logo-text-wrap">' +
-      '<span class="devup-logo-word"><span class="devup-logo-d">D</span>ev <span class="devup-logo-u">U</span>p</span>' +
+      '<span class="devup-logo-word">UpDev</span>' +
       slogan +
       "</span>" +
       "</span>"
@@ -126,3 +119,4 @@
   window.DevUp.Icons = Icons;
   window.DevUp.renderLogo = renderLogo;
 })();
+
