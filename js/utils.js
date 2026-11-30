@@ -20,7 +20,7 @@
     "preview",
     "p",
     "uploads",
-    "devup",
+    "updev",
     "suporte",
     "criar",
     "editor",
